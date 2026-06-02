@@ -8,7 +8,7 @@ let analiseAtual = null;
 const API_URL = 'http://localhost:5000/api';
 
 // mascara Cep  
-document.getElementById('cep').addEventListener('input', function(e) {
+document.getElementById('cep-input').addEventListener('input', function(e) {
     let value = e.target.value.replace(/\D/g, '');
     if (value.length > 5) {
         value = value.slice(0, 5) + '-' + value.slice(5, 8);
@@ -90,13 +90,16 @@ async function fazerLogin() {
 }
 
 function logout() {
-    usuarioAtual = null;
-    localStorage.removeItem('usuario');
-    document.getElementById('negocio-section').style.display = 'none';
-    mostrarDashboard();
-    location.reload();
+            usuarioAtual = null;
+            localStorage.removeItem('usuario');
+            document.getElementById('negocio-section').style.display = 'none';
+            mostrarDashboard();
+            location.reload();
+            const container = document.getElementById('lista-historico'); 
+            if (container) { 
+            container.innerHTML = '<p class="placeholder">Faça login para ver seu historico</p>';
+        }
 }
-
 async function salvarPreferencia() {
     if (!usuarioAtual) {
         document.getElementById('msg-preferencia').innerHTML = '<span class="error">Faça login primeiro</span>';
@@ -132,7 +135,7 @@ async function salvarPreferencia() {
 // funções de busca e analise
 
 async function buscarEndereco() {
-    let cep = document.getElementById('cep').value.replace(/\D/g, '');
+    let cep = document.getElementById('cep-input').value.replace(/\D/g, '');
     
     if (cep.length !== 8) {
         alert('Digite um CEP válido com 8 números');
@@ -148,7 +151,7 @@ async function buscarEndereco() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ 
                 cep: cep,
-                tipo_negocio: usuarioAtual?.tipo_negocio || 'Restaurante'
+                tipo_negocio: (usuarioAtual && usuarioAtual.tipo_negocio) ? usuarioAtual.tipo_negocio : 'Outros'
             })
         });
         
@@ -200,7 +203,7 @@ function exibirResultados(dados) {
     
     // Tabela de negócios relevantes
     if (dados.negocios_relevantes && dados.negocios_relevantes.length > 0) {
-        let html = '<table><th>Nome</th><th>Tipo</th><th>Distância</th></tr>';
+        let html = '<table><tr><th>Nome</th><th>Tipo</th><th>Distância</th></tr>';
         dados.negocios_relevantes.forEach(n => {
             html += `<tr><td>${n.nome}</td><td>${n.tipo}</td><td>${n.distancia}m</td></tr>`;
         });
@@ -212,7 +215,7 @@ function exibirResultados(dados) {
     
     // Tabela de negócios gerais
     if (dados.negocios_gerais && dados.negocios_gerais.length > 0) {
-        let html = '<tr><th>Nome</th><th>Tipo</th><th>Distância</th></tr>';
+        let html = '<table><tr><th>Nome</th><th>Tipo</th><th>Distância</th></tr>';
         dados.negocios_gerais.forEach(n => {
             html += `<tr><td>${n.nome}</td><td>${n.tipo}</td><td>${n.distancia}m</td></tr>`;
         });
@@ -293,7 +296,7 @@ function carregarPerfil() {
         document.getElementById('perfil-nome').innerText = usuarioAtual.nome || '-';
         document.getElementById('perfil-email').innerText = usuarioAtual.email || '-';
         document.getElementById('perfil-telefone').innerText = usuarioAtual.telefone || '-';
-        document.getElementById('perfil-negocio').innerText = usuarioAtual.tipo_negocio || 'Não definido';
+        document.getElementById('perfil-negocio').innerText = usuarioAtual.tipo_negocio || 'Outros';
     }
 }
 
@@ -335,5 +338,9 @@ document.addEventListener('DOMContentLoaded', () => {
         usuarioAtual = JSON.parse(usuarioSalvo);
         document.getElementById('negocio-section').style.display = 'block';
         carregarPerfil();
+        carregarHistorico();
     }
+    document.querySelectorAll('.menu-item')[1].addEventListener('click', mostrarHistorico);
+    document.querySelectorAll('.menu-item')[0].addEventListener('click', mostrarDashboard);
+    document.querySelectorAll('.menu-item')[2].addEventListener('click', mostrarPerfil);
 });

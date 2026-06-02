@@ -1,0 +1,155 @@
+{
+  "project": "Pailc",
+
+  "input": {
+    "cep": "13010-000",
+    "business_type": "restaurant",
+    "city": "Campinas",
+    "state": "SP"
+  },
+
+  "services": {
+    "viacep": {
+      "url": "https://viacep.com.br/ws/13010000/json/",
+      "description": "Converte CEP em endereço"
+    },
+
+    "nominatim": {
+      "url": "https://nominatim.openstreetmap.org/search",
+      "params": {
+        "q": "Campinas, São Paulo, Brasil",
+        "format": "json"
+      },
+      "description": "Converte endereço em coordenadas"
+    },
+
+    "overpass": {
+      "url": "https://overpass-api.de/api/interpreter",
+      "description": "Busca concorrentes e pontos de interesse próximos"
+    }
+  },
+
+  "region": {
+    "primary_city": {
+      "name": "Campinas",
+      "state": "São Paulo",
+      "coordinates": {
+        "lat": -22.90556,
+        "lon": -47.06083
+      }
+    },
+
+    "nearby_regions": [
+      {
+        "name": "Sumaré",
+        "distance_km": 23,
+        "coordinates": {
+          "lat": -22.82194,
+          "lon": -47.26694
+        }
+      },
+      {
+        "name": "Hortolândia",
+        "distance_km": 18,
+        "coordinates": {
+          "lat": -22.85833,
+          "lon": -47.22000
+        }
+      },
+      {
+        "name": "Valinhos",
+        "distance_km": 12,
+        "coordinates": {
+          "lat": -22.97056,
+          "lon": -46.99583
+        }
+      },
+      {
+        "name": "Vinhedo",
+        "distance_km": 25,
+        "coordinates": {
+          "lat": -23.02972,
+          "lon": -46.97528
+        }
+      },
+      {
+        "name": "Paulínia",
+        "distance_km": 19,
+        "coordinates": {
+          "lat": -22.76111,
+          "lon": -47.15417
+        }
+      }
+    ]
+  },
+
+  "location": {
+    "address": {
+      "logradouro": "Avenida Francisco Glicério",
+      "bairro": "Centro",
+      "cidade": "Campinas",
+      "estado": "SP",
+      "cep": "13010-000"
+    },
+
+    "full_address": "Avenida Francisco Glicério, Centro, Campinas, SP",
+
+    "coordinates": {
+      "lat": -22.90556,
+      "lon": -47.06083
+    }
+  },
+
+  "analysis": {
+    "radius": 1000,
+    "type": "restaurant",
+
+    "competitors": [
+      {
+        "name": "Restaurante Sabor Paulista",
+        "category": "restaurant",
+        "distance_meters": 320
+      },
+      {
+        "name": "Cantina Campinas",
+        "category": "restaurant",
+        "distance_meters": 540
+      }
+    ],
+
+    "points_of_interest": [
+      {
+        "name": "Terminal Central Campinas",
+        "type": "transport"
+      },
+      {
+        "name": "Shopping Campinas",
+        "type": "shopping"
+      },
+      {
+        "name": "Parque Portugal",
+        "type": "park"
+      }
+    ],
+
+    "competitors_count": 2,
+    "poi_count": 3
+  },
+
+  "result": {
+    "score": 87,
+    "classification": "Localização excelente",
+
+    "summary": {
+      "strengths": [
+        "alto fluxo urbano",
+        "boa presença comercial",
+        "proximidade com transporte público"
+      ],
+
+      "weaknesses": [
+        "concorrência moderada"
+      ]
+    }
+  }
+}
